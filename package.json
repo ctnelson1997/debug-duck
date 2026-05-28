@@ -1,0 +1,23 @@
+{
+  "name": "debug-duck",
+  "private": true,
+  "version": "0.0.1",
+  "description": "Debug Duck monorepo: VS Code extension, wrapper API, shared contract.",
+  "workspaces": [
+    "packages/*"
+  ],
+  "overrides": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "scripts": {
+    "build": "npm run build -w @debug-duck/extension",
+    "watch": "npm run watch -w @debug-duck/extension",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm test --workspaces --if-present",
+    "wrapper": "npm start -w @debug-duck/wrapper",
+    "wrapper:dev": "npm run dev -w @debug-duck/wrapper",
+    "portal": "npm run dev -w @debug-duck/portal",
+    "portal:build": "npm run build -w @debug-duck/portal"
+  }
+}

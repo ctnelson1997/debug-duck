@@ -1,0 +1,35 @@
+{
+  "name": "@debug-duck/wrapper",
+  "private": true,
+  "version": "0.0.1",
+  "description": "Local dev wrapper that mirrors the future Debug Duck wrapper API.",
+  "scripts": {
+    "start": "tsx server.ts",
+    "dev": "tsx watch server.ts",
+    "test": "node --import tsx --test --test-concurrency=1 test/messageBuilder.test.ts test/classCode.test.ts test/tokens.test.ts test/app.test.ts test/portalAuth.test.ts test/portalClasses.test.ts test/portalStudents.test.ts test/studentAuth.test.ts test/rosterCsv.test.ts test/settings.test.ts test/classSettings.test.ts test/portalUsage.test.ts test/portalConversations.test.ts test/portalAssignments.test.ts test/portalBilling.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.98.0",
+    "@debug-duck/contract": "*",
+    "cookie-parser": "^1.4.7",
+    "csv-parse": "^5.5.6",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.11.0",
+    "resend": "^4.0.0",
+    "sequelize": "^6.37.0",
+    "sqlite3": "^5.1.7",
+    "stripe": "^17.3.0",
+    "umzug": "^3.8.0"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.7",
+    "@types/express": "^4.17.21",
+    "@types/multer": "^1.4.12",
+    "@types/node": "^20.11.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.0"
+  }
+}

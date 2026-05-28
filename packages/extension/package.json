@@ -1,0 +1,100 @@
+{
+  "name": "@debug-duck/extension",
+  "displayName": "Debug Duck",
+  "description": "A Socratic coding tutor for VS Code. Asks questions, doesn't write your homework.",
+  "version": "0.0.1",
+  "publisher": "debug-duck",
+  "private": true,
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Education",
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "debug-duck",
+          "title": "Debug Duck",
+          "icon": "media/duck.svg"
+        }
+      ]
+    },
+    "views": {
+      "debug-duck": [
+        {
+          "id": "debugDuck.chat",
+          "name": "Chat",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "debugDuck.askAboutSelection",
+        "title": "Ask the duck about this",
+        "category": "Debug Duck"
+      },
+      {
+        "command": "debugDuck.newConversation",
+        "title": "New Conversation",
+        "category": "Debug Duck"
+      },
+      {
+        "command": "debugDuck.signIn",
+        "title": "Sign In with Class Code",
+        "category": "Debug Duck"
+      },
+      {
+        "command": "debugDuck.signOut",
+        "title": "Sign Out",
+        "category": "Debug Duck"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "debugDuck.askAboutSelection",
+          "when": "editorHasSelection",
+          "group": "navigation@99"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Debug Duck",
+      "properties": {
+        "debugDuck.apiUrl": {
+          "type": "string",
+          "default": "http://localhost:8787",
+          "description": "Base URL of the Debug Duck wrapper API."
+        },
+        "debugDuck.includeDiagnostics": {
+          "type": "boolean",
+          "default": true,
+          "description": "Send the active file's diagnostics (errors/warnings) along with each chat turn."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "watch": "node esbuild.config.mjs --watch",
+    "test": "node --import tsx --test test/sse.test.ts",
+    "vscode:prepublish": "npm run build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@debug-duck/contract": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.20.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.0"
+  }
+}

@@ -1,0 +1,22 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: debug-duck-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: debugduck
+      MYSQL_DATABASE: debugduck
+      MYSQL_USER: debugduck
+      MYSQL_PASSWORD: debugduck
+    ports:
+      - "3306:3306"
+    volumes:
+      - debug-duck-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-pdebugduck"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  debug-duck-mysql-data:
